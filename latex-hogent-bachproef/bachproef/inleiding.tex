@@ -1,0 +1,71 @@
+\documentclass[a4paper,11pt]{report}
+\usepackage[dutch]{babel}
+\usepackage{geometry}
+\usepackage{parskip}
+
+% Dit is een opzet zodat je de tekst hier als PDF kunt bekijken.
+% Voor je eigen thesis: kopieer alles hieronder (vanaf \chapter) naar je eigen bestand.
+
+\begin{document}
+
+\chapter{Inleiding}
+\label{ch:inleiding}
+
+De verspreiding van misinformatie op sociale media wordt beschouwd als een van de grootste uitdagingen van het digitale tijdperk. Terwijl platformen zoals Facebook (Meta) en X (voorheen Twitter) zwaar investeren in gecentraliseerde moderatie-algoritmen en factchecking-partnerships, vindt er een verschuiving plaats in het sociale medialandschap. Een groeiend aantal gebruikers migreert naar het ``Fediverse'', met Mastodon als de meest prominente speler.
+
+Mastodon onderscheidt zich door zijn decentrale architectuur: er is geen centrale eigenaar, geen centraal algoritme en, cruciaal voor dit onderzoek, geen centraal moderatieteam. Elke server (instantie) wordt beheerd door vrijwilligers die verantwoordelijk zijn voor hun eigen regels. Dit creëert een unieke uitdaging: hoe kan misinformatie effectief gedetecteerd worden in een omgeving waar data gefragmenteerd is en moderatoren vaak overbelast zijn?
+
+Dit onderzoek richt zich op de toepasbaarheid van machine learning (ML) voor het ondersteunen van deze moderatoren. Specifiek wordt de prestatie van traditionele modellen vergeleken met geavanceerde deep learning-modellen in de specifieke context van Mastodon-berichten.
+
+\section{Probleemstelling}
+\label{sec:probleemstelling}
+
+De huidige tools voor automatische detectie van misinformatie zijn voornamelijk ontwikkeld voor en getraind op data van gecentraliseerde platformen zoals X en Reddit. Deze modellen leunen vaak op metadata die specifiek is voor die platformen of gaan uit van een uniforme dataset.
+
+Op Mastodon is de situatie fundamenteel anders. Berichten kunnen langer zijn (tot 500 tekens), de metadata verschilt per instantie en data is verspreid over verschillende servers. Een model dat getraind is op korte tweets presteert mogelijk suboptimaal op de rijkere context van Mastodon-posts. Daarnaast is er weinig inzicht in welke specifieke kenmerken van een bericht (zoals de lengte of de bron) de meeste invloed hebben op de detectienauwkeurigheid in deze decentrale context.
+
+De doelgroep van dit onderzoek bestaat primair uit beheerders en moderatoren van Mastodon-instanties. Zij hebben behoefte aan inzicht in welke detectiemethoden effectief zijn om hun lokale tijdlijnen schoon te houden. Daarnaast is dit onderzoek relevant voor de academische wereld, om te begrijpen hoe desinformatie-detectie zich vertaalt naar gedecentraliseerde netwerken.
+
+\section{Onderzoeksvraag}
+\label{sec:onderzoeksvraag}
+
+Het doel van deze bachelorproef is tweeledig: ten eerste het vergelijken van verschillende typen machine learning modellen, en ten tweede het analyseren van welke factoren de detectie beïnvloeden. De hoofdonderzoeksvraag luidt als volgt:
+
+\begin{quote}
+    \textit{Welke machine learning modellen zijn het meest geschikt voor het detecteren van misinformatie op Mastodon en welke inhoudelijke factoren beïnvloeden de nauwkeurigheid van deze modellen?}
+\end{quote}
+
+Om deze vraag te beantwoorden, worden de volgende deelvragen gehanteerd:
+\begin{enumerate}
+    \item In hoeverre presteert het Transformer-gebaseerde model BERT beter dan traditionele modellen (Support Vector Machines en Logistic Regression) bij de classificatie van Mastodon-berichten?
+    \item Wat is de invloed van specifieke inhoudelijke factoren, namelijk berichtlengte, bronbetrouwbaarheid en taalgebruik, op de nauwkeurigheid (F1-score) van de getrainde modellen?
+    \item Hoe verhoudt de performantie van de modellen op Mastodon-data zich tot de prestaties op data van gecentraliseerde platformen, gezien de specifieke eigenschappen van Mastodon-data?
+\end{enumerate}
+
+\section{Onderzoeksdoelstelling}
+\label{sec:onderzoeksdoelstelling}
+
+Het beoogde resultaat van deze bachelorproef is een vergelijkende studie op basis van een experimentele opzet.
+
+De criteria voor succes zijn:
+\begin{itemize}
+    \item Het samenstellen van een dataset die bestaat uit een aangepaste versie van de LIAR-dataset, aangevuld met minimaal 500 gelabelde Mastodon-berichten (geverifieerd via bronnen als \textit{VRT NWS Factcheck} en \textit{PolitiFact}).
+    \item Het trainen en evalueren van drie modellen: Logistic Regression, SVM en BERT.
+    \item Een analyse van de invloed van berichtlengte, bron en taalgebruik op de resultaten.
+    \item Een conclusie over de haalbaarheid van automatische detectie in een decentrale omgeving.
+\end{itemize}
+
+\section{Opzet van deze bachelorproef}
+\label{sec:opzet-bachelorproef}
+
+De rest van deze bachelorproef is als volgt opgebouwd:
+
+In Hoofdstuk~\ref{ch:stand-van-zaken} wordt een overzicht gegeven van de stand van zaken binnen het onderzoeksdomein. Hierbij wordt ingegaan op de werking van Mastodon, de huidige literatuur over fake news detectie en de theorie achter SVM, Logistic Regression en BERT.
+
+In Hoofdstuk~\ref{ch:methodologie} wordt de methodologie toegelicht. Dit omvat de dataverzameling via de Mastodon API, de integratie met de LIAR-dataset en de configuratie van de experimenten.
+
+In Hoofdstuk~\ref{ch:resultaten} worden de experimentele resultaten gepresenteerd. De modellen worden vergeleken op basis van F1-score, precisie en recall, gevolgd door een analyse van de beïnvloedende factoren.
+
+In Hoofdstuk~\ref{ch:conclusie}, tenslotte, wordt de conclusie gegeven en een antwoord geformuleerd op de onderzoeksvragen. Daarbij wordt ook een aanzet gegeven voor toekomstig onderzoek binnen dit domein.
+
+\end{document}
